@@ -1,0 +1,13 @@
+{
+  "customer_id": "d56303bd-a099-4650-bfcb-61d047b74e13",
+  "final_verdict": "FRAUD",
+  "risk_score": 0.95,
+  "crew_verdict": "FRAUD",
+  "crew_explanation": "The model has assigned a high risk score of 0.95 and predicted this transaction as fraud. The transaction amount of 6.36 is relatively low, but the high risk score indicates significant concerns, especially given the digital services merchant category and the mobile device used.",
+  "rule_verdict": "FRAUD",
+  "risk_level": "HIGH",
+  "flags": [
+    "ELEVATED_RISK_SCORE"
+  ],
+  "rationale": "Both systems agree: FRAUD. No discrepancy."
+}

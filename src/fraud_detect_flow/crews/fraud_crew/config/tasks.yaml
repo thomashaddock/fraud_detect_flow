@@ -1,0 +1,61 @@
+evaluate_transaction:
+  description: >
+    Evaluate the following customer transaction for fraud.
+
+    Transaction Data:
+    {transaction_data}
+
+    Model Score:
+    {model_score}
+
+    Analyze the model output together with the transaction details (amount,
+    merchant category, device, account balance, time of day) to form your
+    verdict. Return your analysis as a JSON object with ALL of the following
+    fields.
+
+    IMPORTANT: Use the REAL data provided above. Do NOT fabricate any values.
+  expected_output: >
+    A JSON object with the following fields: customer_id (string),
+    transaction_id (string), transaction_amount (float), merchant_category
+    (string), transaction_type (string), account_balance (float), city
+    (string), device_type (string), risk_score (float, 0.0 to 1.0),
+    predicted_label (int, 0 or 1), preliminary_verdict (string, exactly
+    "FRAUD" or "APPROVED"), and reasoning (string, 2-3 sentences
+    referencing the model score and transaction attributes).
+  agent: fraud_analyst
+
+validate_verdict:
+  description: >
+    Review the fraud analyst's evaluation and produce the final verdict.
+
+    Original Transaction Data:
+    {transaction_data}
+
+    Model Score:
+    {model_score}
+
+    Check the following:
+    1. Does the verdict (FRAUD/APPROVED) align with the risk score? A score
+       above 0.5 should generally be FRAUD; below 0.5 should generally be
+       APPROVED.
+    2. Does the explanation reference real transaction attributes (amount,
+       merchant, device, balance) and not generic boilerplate?
+    3. Were any obvious red flags missed (e.g. zero account balance, unknown
+       merchant, amount far exceeding balance, unusual time of day)?
+    4. Are all required fields populated with real values from the record?
+
+    If the analyst's verdict is sound, confirm it. If it needs correction,
+    fix the verdict, risk score reasoning, or explanation and explain what
+    you changed.
+
+    Return the final structured FraudVerdict as a JSON object.
+  expected_output: >
+    A JSON object with the following fields: customer_id (string), verdict
+    (exactly "FRAUD" or "APPROVED"), risk_score (float, 0.0 to 1.0),
+    explanation (string, 2-3 sentences), transaction_id (string),
+    transaction_amount (float), merchant_category (string), transaction_type
+    (string), account_balance (float), city (string), and device_type
+    (string).
+  agent: verdict_validator
+  context:
+    - evaluate_transaction
